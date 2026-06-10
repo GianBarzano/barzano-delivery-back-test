@@ -14,6 +14,7 @@ export function adaptVercelRoute(
 
     const response = await controller.handle({
       body: req.body,
+      params: req.query as any,
       query: req.query,
       headers: req.headers,
     });
