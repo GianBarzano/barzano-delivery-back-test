@@ -17,8 +17,8 @@ export class CreateStorePhotoUploadSignatureUseCase {
     }
 
     return this.signedUploadSignatureService.createUploadSignature({
-      publicId: `stores/${store.slug}/store/image`,
-      assetFolder: `stores/${store.slug}/store`,
+      publicId: `stores/${store.slug}/image`,
+      assetFolder: `stores/${store.slug}`,
     });
   }
 }

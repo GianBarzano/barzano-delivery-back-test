@@ -1,10 +1,12 @@
 import { Product } from "../../domain/Product";
 import { NotFoundError } from "../error/NotFoundError";
 import { ProductRepository } from "../repository/ProductRepository";
+import { PublishStorePublicJsonUseCase } from "./PublishStorePublicJsonUseCase";
 
 export class UpdateProductPhotoUseCase {
   constructor(
-    private readonly productRepository: ProductRepository
+    private readonly productRepository: ProductRepository,
+    private readonly publishStorePublicJsonUseCase: PublishStorePublicJsonUseCase
   ) {}
 
   async exec(
@@ -20,6 +22,9 @@ export class UpdateProductPhotoUseCase {
 
     product.photoUrl = photoUrl;
 
-    return this.productRepository.update(product);
+    const updatedProduct = await this.productRepository.update(product);
+    await this.publishStorePublicJsonUseCase.exec(storeId);
+
+    return updatedProduct;
   }
 }

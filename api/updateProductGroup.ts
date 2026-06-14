@@ -3,5 +3,5 @@ import { makeUpdateProductGroupController } from "../src/presentation/factory/co
 
 export default adaptVercelRoute(
   makeUpdateProductGroupController(),
-  "patch"
+  ["patch", "options"]
 );

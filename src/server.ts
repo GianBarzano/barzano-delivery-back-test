@@ -19,6 +19,19 @@ import { makeCreateProductPhotoUploadSignatureController } from "./presentation/
 
 const app = Fastify();
 
+app.addHook("onRequest", (request, reply, done) => {
+  reply.header("Access-Control-Allow-Origin", "*");
+  reply.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
+  reply.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (request.method === "OPTIONS") {
+    reply.code(204).send();
+    return;
+  }
+
+  done();
+});
+
 const handleController = async (controller: any, req: any, res: any) => {
   const response = await controller.handle({
     body: req.body,
@@ -100,12 +113,12 @@ app.patch("/updateStore", async (req, res) => {
   return handleController(controller, req, res);
 });
 
-app.get("/signed-upload/store-photo", async (req, res) => {
+app.get("/storePhotoUploadSignature", async (req, res) => {
   const controller = makeCreateStorePhotoUploadSignatureController();
   return handleController(controller, req, res);
 });
 
-app.get("/signed-upload/product-photo", async (req, res) => {
+app.get("/productPhotoUploadSignature", async (req, res) => {
   const controller = makeCreateProductPhotoUploadSignatureController();
   return handleController(controller, req, res);
 });

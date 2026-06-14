@@ -1,4 +1,5 @@
 import { UpdateProductUseCase } from "../../application/use-case/UpdateProductUseCase";
+import { ProductOptionGroup } from "../../domain/Product";
 import { Controller } from "../protocol/Controller";
 import { HttpRequest } from "../protocol/HttpRequest";
 import { HttpResponse } from "../protocol/HttpResponse";
@@ -8,6 +9,9 @@ type UpdateProductBody = {
   price?: number;
   productGroupId?: string;
   photoUrl?: string;
+  description?: string;
+  available?: boolean;
+  optionGroups?: ProductOptionGroup[];
 };
 
 export class UpdateProductController implements Controller {
@@ -20,6 +24,7 @@ export class UpdateProductController implements Controller {
   ): Promise<HttpResponse> {
     const productId = request.query?.productId;
     const storeId = request.user?.storeId;
+    const body = request.body ?? {};
 
     if (!storeId) {
       throw new Error("Usuário não autenticado");
@@ -30,10 +35,13 @@ export class UpdateProductController implements Controller {
     }
 
     if (
-      !request.body?.name &&
-      typeof request.body?.price !== "number" &&
-      !request.body?.productGroupId &&
-      !request.body?.photoUrl
+      body.name === undefined &&
+      typeof body.price !== "number" &&
+      body.productGroupId === undefined &&
+      body.photoUrl === undefined &&
+      body.description === undefined &&
+      body.available === undefined &&
+      body.optionGroups === undefined
     ) {
       throw new Error("Informe ao menos um campo para atualizar");
     }
@@ -41,7 +49,7 @@ export class UpdateProductController implements Controller {
     const product = await this.updateProductUseCase.exec(
       storeId,
       productId,
-      request.body ?? {}
+      body
     );
 
     return {

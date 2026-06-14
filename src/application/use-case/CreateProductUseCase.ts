@@ -1,4 +1,4 @@
-import { Product } from "../../domain/Product";
+import { Product, ProductOptionGroup } from "../../domain/Product";
 import { NotFoundError } from "../error/NotFoundError";
 import { ValidationError } from "../error/ValidationError";
 import { ProductGroupRepository } from "../repository/ProductGroupRepository";
@@ -17,7 +17,10 @@ export class CreateProductUseCase {
     productGroupId: string,
     name: string,
     price = 0,
-    photoUrl?: string
+    photoUrl?: string,
+    description?: string,
+    available = true,
+    optionGroups: ProductOptionGroup[] = []
   ): Promise<Product> {
     const productGroup = await this.productGroupRepository.findById(
       storeId,
@@ -47,6 +50,9 @@ export class CreateProductUseCase {
     product.productGroupId = productGroupId;
     product.order = last ? last.order + 1 : 1;
     product.photoUrl = photoUrl;
+    product.description = description;
+    product.available = available;
+    product.optionGroups = optionGroups;
 
     const newProduct = await this.productRepository.create(product);
 

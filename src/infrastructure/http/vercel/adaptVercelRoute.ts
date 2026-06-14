@@ -5,10 +5,10 @@ type FunctionMethods = "get" | "post" | "put" | "patch" | "delete" | "options";
 
 export function adaptVercelRoute(
   controller: Controller,
-  method: FunctionMethods
+  methods: FunctionMethods[]
 ) {
   return async (req: VercelRequest, res: VercelResponse) => {
-		if (req.method?.toLowerCase() !== method) {
+		if (!methods.includes[req.method?.toLowerCase()]) {
 			return res.status(404).json({ message: 'API não encontrada' });
 		}
 

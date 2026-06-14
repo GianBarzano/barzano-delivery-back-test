@@ -3,5 +3,5 @@ import { makeUpdateStoreController } from "../src/presentation/factory/controlle
 
 export default adaptVercelRoute(
   makeUpdateStoreController(),
-  "patch"
+  ["patch", "options"]
 );

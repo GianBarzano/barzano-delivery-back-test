@@ -9,7 +9,17 @@ export class TokenServiceJwt implements TokenService {
   async getUser(
     token: string
   ): Promise<TokenUserDto | undefined> {
-    const [key, userId, storeId] = token.split(":");
+		const [type, tokenValue] = token.trim().split(" ");
+
+		if (type !== "Bearer") {
+      return;
+    }
+
+		if (!tokenValue) {
+      return;
+    }
+
+    const [key, userId, storeId] = tokenValue.split(":");
 
     if (key !== "jwt") {
       return;

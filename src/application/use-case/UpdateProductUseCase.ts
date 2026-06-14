@@ -1,4 +1,4 @@
-import { Product } from "../../domain/Product";
+import { Product, ProductOptionGroup } from "../../domain/Product";
 import { NotFoundError } from "../error/NotFoundError";
 import { ValidationError } from "../error/ValidationError";
 import { ProductGroupRepository } from "../repository/ProductGroupRepository";
@@ -10,6 +10,9 @@ export type UpdateProductInput = {
   price?: number;
   productGroupId?: string;
   photoUrl?: string;
+  description?: string;
+  available?: boolean;
+  optionGroups?: ProductOptionGroup[];
 };
 
 export class UpdateProductUseCase {
@@ -66,6 +69,18 @@ export class UpdateProductUseCase {
 
     if (typeof input.photoUrl === "string") {
       product.photoUrl = input.photoUrl;
+    }
+
+    if (typeof input.description === "string") {
+      product.description = input.description;
+    }
+
+    if (typeof input.available === "boolean") {
+      product.available = input.available;
+    }
+
+    if (input.optionGroups) {
+      product.optionGroups = input.optionGroups;
     }
 
     const updatedProduct = await this.productRepository.update(product);

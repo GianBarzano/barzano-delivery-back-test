@@ -3,5 +3,5 @@ import { makeUpdateStorePhotoController } from "../src/presentation/factory/cont
 
 export default adaptVercelRoute(
   makeUpdateStorePhotoController(),
-  "patch"
+  ["patch", "options"]
 );

@@ -3,5 +3,5 @@ import { makeRegisterStoreController } from "../src/presentation/factory/control
 
 export default adaptVercelRoute(
   makeRegisterStoreController(),
-  "post"
+  ["post", "options"]
 );

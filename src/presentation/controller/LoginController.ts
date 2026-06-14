@@ -1,4 +1,5 @@
 
+import { ValidationError } from "../../application/error/ValidationError";
 import { LoginUseCase } from "../../application/use-case/LoginUseCase";
 import { Controller } from "../protocol/Controller";
 import { HttpRequest } from "../protocol/HttpRequest";
@@ -15,10 +16,10 @@ export class LoginController implements Controller<{username: string, password: 
 		const { username, password } = request.body ?? {};
 
 		if (!username){
-			throw new Error('Campo obrigatório: username');
+			throw new ValidationError('Campo obrigatório: username');
 		}
 		if (!password){
-			throw new Error('Campo obrigatório: password');
+			throw new ValidationError('Campo obrigatório: password');
 		}
 
     const login = await this.loginUseCase.exec(username, password);

@@ -1,5 +1,4 @@
 import { CatalogResponseDto } from "../dto/CatalogResponseDto";
-import { NotFoundError } from "../error/NotFoundError";
 import { ProductGroupRepository } from "../repository/ProductGroupRepository";
 import { ProductRepository } from "../repository/ProductRepository";
 
@@ -30,6 +29,9 @@ export class FindCatalogUseCase {
             price: product.price,
             order: product.order,
             photoUrl: product.photoUrl,
+            description: product.description,
+            available: product.available ?? true,
+            optionGroups: product.optionGroups ?? [],
           })),
       })),
     };

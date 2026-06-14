@@ -3,5 +3,5 @@ import { makeCreateStorePhotoUploadSignatureController } from "../src/presentati
 
 export default adaptVercelRoute(
   makeCreateStorePhotoUploadSignatureController(),
-  "get"
+  ["get", "options"]
 );

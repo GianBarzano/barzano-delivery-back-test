@@ -3,5 +3,5 @@ import { makeCreateProductController } from "../src/presentation/factory/control
 
 export default adaptVercelRoute(
   makeCreateProductController(),
-  "post"
+  ["post", "options"]
 );

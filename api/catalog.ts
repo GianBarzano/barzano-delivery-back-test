@@ -3,5 +3,5 @@ import { makeFindCatalogController } from "../src/presentation/factory/controlle
 
 export default adaptVercelRoute(
   makeFindCatalogController(),
-  "get"
+  ["get", "options"]
 );

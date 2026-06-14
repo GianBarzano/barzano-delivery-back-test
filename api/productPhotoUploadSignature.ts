@@ -3,5 +3,5 @@ import { makeCreateProductPhotoUploadSignatureController } from "../src/presenta
 
 export default adaptVercelRoute(
   makeCreateProductPhotoUploadSignatureController(),
-  "get"
+  ["get", "options"]
 );

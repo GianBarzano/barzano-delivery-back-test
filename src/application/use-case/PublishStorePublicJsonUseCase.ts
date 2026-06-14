@@ -52,6 +52,9 @@ export class PublishStorePublicJsonUseCase {
               price: product.price,
               order: product.order,
               photoUrl: product.photoUrl,
+              description: product.description,
+              available: product.available ?? true,
+              optionGroups: product.optionGroups ?? [],
             })),
         })),
     };

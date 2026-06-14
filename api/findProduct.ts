@@ -3,5 +3,5 @@ import { makeFindProductController } from "../src/presentation/factory/controlle
 
 export default adaptVercelRoute(
   makeFindProductController(),
-  "get"
+  ["get", "options"]
 );

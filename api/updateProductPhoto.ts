@@ -3,5 +3,5 @@ import { makeUpdateProductPhotoController } from "../src/presentation/factory/co
 
 export default adaptVercelRoute(
   makeUpdateProductPhotoController(),
-  "patch"
+  ["patch", "options"]
 );

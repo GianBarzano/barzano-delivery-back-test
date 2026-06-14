@@ -3,5 +3,5 @@ import { makeDeleteProductGroupController } from "../src/presentation/factory/co
 
 export default adaptVercelRoute(
   makeDeleteProductGroupController(),
-  "delete"
+  ["delete", "options"]
 );
